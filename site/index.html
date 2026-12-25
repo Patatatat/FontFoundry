@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FontFoundry — Open-Source Font Discovery &amp; Desktop Manager</title>
+    <meta
+      name="description"
+      content="Discover, preview, compare, organize, and safely install fonts locally. Free, open-source under the MIT License, with zero accounts and zero telemetry."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="#" class="brand">
+          <span class="brand-mark">F<span class="brand-dot"></span></span>
+          <span>FontFoundry</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#install">Install</a>
+          <a href="#contribute">Open Source</a>
+          <a href="https://github.com/Patatatat/FontFoundry" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="badge">MIT Open Source · 100% Local · Zero Telemetry</div>
+          <h1>A calm, craft-first studio for your typography.</h1>
+          <p>
+            FontFoundry is a free desktop font discovery platform, live preview studio, comparison
+            workspace, and user-scoped font manager — built without accounts, subscriptions, or cloud lock-in.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Patatatat/FontFoundry/releases/latest"
+              target="_blank"
+              rel="noopener"
+            >
+              Download v1.0.0 for Windows
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Patatatat/FontFoundry"
+              target="_blank"
+              rel="noopener"
+            >
+              View Source on GitHub
+            </a>
+          </div>
+
+          <!-- Interactive live specimen widget -->
+          <div class="specimen-box">
+            <div class="specimen-toolbar">
+              <div class="font-pills" id="fontPills">
+                <button class="pill active" data-font="'Fraunces', Georgia, serif" data-meta="Fraunces · Serif · OFL-1.1">Fraunces</button>
+                <button class="pill" data-font="'Inter', sans-serif" data-meta="Inter · Sans Serif · OFL-1.1">Inter</button>
+                <button class="pill" data-font="'Space Grotesk', sans-serif" data-meta="Space Grotesk · Sans Serif · OFL-1.1">Space Grotesk</button>
+                <button class="pill" data-font="'JetBrains Mono', monospace" data-meta="JetBrains Mono · Monospace · OFL-1.1">JetBrains Mono</button>
+              </div>
+              <div class="specimen-controls">
+                <span id="sizeLabel">46px</span>
+                <input id="sizeSlider" type="range" min="22" max="76" value="46" />
+              </div>
+            </div>
+            <textarea
+              id="specimenInput"
+              class="specimen-input"
+              rows="2"
+              style="font-family: 'Fraunces', Georgia, serif;"
+            >Sphinx of black quartz, judge my vow.</textarea>
+            <div class="specimen-meta">
+              <span id="specimenMeta">Fraunces · Serif · OFL-1.1</span>
+              <span>Type directly above to test FontFoundry's specimen style</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Everything a type library needs</h2>
+            <p>Designed like an archival foundry tool — fast, legible, and completely under your control.</p>
+          </div>
+          <div class="features-grid">
+            <div class="card">
+              <h3>Open-License Discovery</h3>
+              <p>Browse 60+ curated OFL-1.1, Apache-2.0, and UFL-1.0 typefaces with live custom previews, filters, and direct TTF downloads into your local library.</p>
+            </div>
+            <div class="card">
+              <h3>Preview Studio</h3>
+              <p>Inspect Specimen, Waterfall, Multi-Font Stack, and Glyph Map views with real controls for size, weight, italic, tracking, leading, case, and ink/paper colors.</p>
+            </div>
+            <div class="card">
+              <h3>Side-by-Side Comparison</h3>
+              <p>Compare up to 4 fonts simultaneously with synchronized preview text, per-slot weights, and a structured metadata comparison matrix.</p>
+            </div>
+            <div class="card">
+              <h3>Personal Font Library</h3>
+              <p>Import TTF, OTF, WOFF, and WOFF2 files via drag-and-drop or folder scan. Binary magic-byte checks, SHA-256 deduplication, and local SQLite persistence.</p>
+            </div>
+            <div class="card">
+              <h3>Safe Native Font Manager</h3>
+              <p>Install and remove TTF/OTF fonts strictly in your user profile with explicit confirmation dialogs. Protected system font directories are never modified.</p>
+            </div>
+            <div class="card">
+              <h3>Project Collections</h3>
+              <p>Organize fonts into color-coded collections such as Modern UI, Gaming Projects, Minimalist, Pixel Fonts, and Logos — and launch them straight into Compare.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Real desktop screenshots</h2>
+            <p>Captured directly from the running FontFoundry Electron application.</p>
+          </div>
+          <div class="gallery">
+            <figure class="shot-card">
+              <img src="assets/screenshots/discover-light.png" alt="FontFoundry Discover view in light theme" loading="lazy" />
+              <figcaption><strong>Discover (Light)</strong> — Live open-license catalog with instant specimen previews.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/screenshots/discover-dark.png" alt="FontFoundry Discover view in dark theme" loading="lazy" />
+              <figcaption><strong>Discover (Dark)</strong> — Architectural dark theme tailored for late-night design work.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/screenshots/preview-studio.png" alt="FontFoundry Preview Studio workspace" loading="lazy" />
+              <figcaption><strong>Preview Studio</strong> — Specimen, waterfall, multi-font stack, and glyph map inspector.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/screenshots/compare.png" alt="FontFoundry Compare workspace" loading="lazy" />
+              <figcaption><strong>Compare</strong> — Side-by-side typography evaluation with metadata matrix.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/screenshots/library-and-info.png" alt="FontFoundry Library and Font Information drawer" loading="lazy" />
+              <figcaption><strong>My Library &amp; Info Drawer</strong> — Clear OS-installable vs. web-only badges and honest metadata.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <img src="assets/screenshots/installed-fonts.png" alt="FontFoundry Installed Fonts manager" loading="lazy" />
+              <figcaption><strong>Installed Fonts</strong> — User-scoped management with redacted paths and read-only system view.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="platforms">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Supported platforms</h2>
+            <p>Honest verification status across desktop operating systems.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>User Font Install Target</th>
+                  <th>Packages</th>
+                  <th>Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Windows (x64)</strong></td>
+                  <td><code>%LOCALAPPDATA%\Microsoft\Windows\Fonts</code></td>
+                  <td>NSIS Installer &amp; Portable <code>.exe</code></td>
+                  <td>Runtime tested (install, HKCU registry &amp; uninstall verified)</td>
+                </tr>
+                <tr>
+                  <td><strong>Linux (x64)</strong></td>
+                  <td><code>~/.local/share/fonts/FontFoundry</code></td>
+                  <td><code>AppImage</code> &amp; <code>.deb</code></td>
+                  <td>Unit-tested (mocked FS/<code>fc-cache</code>); CI-built via GitHub Actions</td>
+                </tr>
+                <tr>
+                  <td><strong>macOS (x64 / arm64)</strong></td>
+                  <td><code>~/Library/Fonts/FontFoundry</code></td>
+                  <td><code>.dmg</code></td>
+                  <td>Path-scoped &amp; unit-tested; CI-built via GitHub Actions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Installation &amp; quick start</h2>
+            <p>Download a prebuilt Windows binary or run directly from source in under a minute.</p>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <h3>Windows Downloads</h3>
+              <p>Grab the latest installer or standalone portable build from GitHub Releases:</p>
+              <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+                <a class="btn btn-primary" href="https://github.com/Patatatat/FontFoundry/releases/latest" target="_blank" rel="noopener">
+                  FontFoundry-Setup-1.0.0.exe
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/Patatatat/FontFoundry/releases/latest" target="_blank" rel="noopener">
+                  Portable .exe
+                </a>
+              </div>
+              <p style="margin-top: 12px; font-size: 12px; color: var(--ink-muted);">
+                Unsigned community builds may trigger a standard Windows SmartScreen prompt. All source code and GitHub Actions build logs are public.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Run from Source</h3>
+              <pre><code>git clone https://github.com/Patatatat/FontFoundry.git
+cd FontFoundry
+npm install
+npm start</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contribute">
+        <div class="container">
+          <div class="two-col">
+            <div class="card">
+              <h3>Private by design</h3>
+              <p>No user accounts, no telemetry, no analytics, no paid APIs, and no cloud uploads. Your SQLite library stays on your disk, and <strong>Offline-Only Mode</strong> blocks every external request with one toggle.</p>
+            </div>
+            <div class="card">
+              <h3>Open-source &amp; welcoming</h3>
+              <p>Released under the <strong>MIT License</strong> and built solely with open-source libraries. Read the <a href="https://github.com/Patatatat/FontFoundry/blob/main/CONTRIBUTING.md" style="color: var(--accent); text-decoration: underline;">contributing guide</a> or open an issue on GitHub.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© 2026 FontFoundry Contributors · MIT License</span>
+        <div class="footer-links">
+          <a href="https://github.com/Patatatat/FontFoundry" target="_blank" rel="noopener">Repository</a>
+          <a href="https://github.com/Patatatat/FontFoundry/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Patatatat/FontFoundry/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Patatatat/FontFoundry/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a>
+          <a href="https://github.com/Patatatat/FontFoundry/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener">Licenses</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const input = document.getElementById('specimenInput');
+      const meta = document.getElementById('specimenMeta');
+      const slider = document.getElementById('sizeSlider');
+      const sizeLabel = document.getElementById('sizeLabel');
+      const pills = document.querySelectorAll('#fontPills .pill');
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          input.style.fontFamily = pill.dataset.font;
+          meta.textContent = pill.dataset.meta;
+        });
+      });
+
+      slider.addEventListener('input', () => {
+        input.style.fontSize = slider.value + 'px';
+        sizeLabel.textContent = slider.value + 'px';
+      });
+    </script>
+  </body>
+</html>
