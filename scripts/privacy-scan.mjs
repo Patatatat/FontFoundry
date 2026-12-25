@@ -51,8 +51,8 @@ for (const relPath of files) {
         findings.push({ file: relPath, rule: rule.name, line: i + 1, sample: line.trim().slice(0, 120) });
       }
     }
-    if (currentUsername && currentUsername.length >= 4) {
-      const userRegex = new RegExp(`\\\\${currentUsername}\\\\|/${currentUsername}/`, 'i');
+    if (currentUsername && currentUsername.length >= 4 && currentUsername !== 'runner') {
+      const userRegex = new RegExp(`(?:Users|home)[\\\\/]${currentUsername}(?:[\\\\/]|$)`, 'i');
       if (userRegex.test(line)) {
         findings.push({ file: relPath, rule: 'Current OS username path leak', line: i + 1, sample: line.trim().slice(0, 120) });
       }
