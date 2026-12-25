@@ -243,6 +243,7 @@ function createWindow(): void {
   const iconPath = path.join(
     __dirname,
     '..',
+    '..',
     'build',
     process.platform === 'win32' ? 'icon.ico' : 'icon.png'
   );
@@ -295,7 +296,7 @@ function createWindow(): void {
   if (devUrl) {
     void mainWindow.loadURL(devUrl);
   } else {
-    void mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+    void mainWindow.loadFile(path.join(__dirname, '..', '..', 'dist', 'index.html'));
   }
 
   mainWindow.on('closed', () => {

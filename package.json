@@ -9,7 +9,7 @@
     "type": "git",
     "url": "https://github.com/Patatatat/FontFoundry.git"
   },
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev:vite": "vite",
     "dev:electron": "tsc -p tsconfig.electron.json && electron .",
