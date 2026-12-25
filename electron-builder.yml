@@ -1,0 +1,54 @@
+appId: io.github.patatatat.fontfoundry
+productName: FontFoundry
+copyright: Copyright © 2026 FontFoundry Contributors
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+  - node_modules/wawoff2/**/*
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FontFoundry
+  artifactName: FontFoundry-Setup-${version}.${ext}
+portable:
+  artifactName: FontFoundry-${version}-portable.${ext}
+linux:
+  icon: build/icon.png
+  category: Graphics
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: FontFoundry-${version}-${arch}.${ext}
+mac:
+  icon: build/icon.png
+  category: public.app-category.graphics-design
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  artifactName: FontFoundry-${version}-${arch}.${ext}
